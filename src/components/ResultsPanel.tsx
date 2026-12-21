@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { CalculatorInput, CalculatorResult, CostPeriod } from '../engine/types'
+import type { AppSnapshot } from '../utils/share'
 import {
   formatDisk,
   formatGb,
@@ -17,6 +18,7 @@ import { InfoTip } from './InfoTip'
 type ResultsPanelProps = {
   input: CalculatorInput
   result: CalculatorResult
+  snapshot: AppSnapshot
   costPeriod: CostPeriod
   setCostPeriod: (p: CostPeriod) => void
   copied: boolean
@@ -32,6 +34,7 @@ const PERIOD_MULT: Record<CostPeriod, number> = {
 export function ResultsPanel({
   input,
   result,
+  snapshot,
   costPeriod,
   setCostPeriod,
   copied,
@@ -47,7 +50,7 @@ export function ResultsPanel({
   }
 
   async function onShare() {
-    const url = shareUrl(input)
+    const url = shareUrl(snapshot)
     try {
       await navigator.clipboard.writeText(url)
       setCopied(true)

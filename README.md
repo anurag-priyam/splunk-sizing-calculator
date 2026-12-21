@@ -4,6 +4,8 @@ Independent planning calculator for Splunk Enterprise infrastructure: search hea
 
 **Live site:** https://anurag-priyam.github.io/splunk-sizing-calculator/
 
+Tabs: **Enterprise** (Splunk indexing/search) and **SOAR** (SSVA topology + hardware lookup).
+
 ## Run
 
 ```bash

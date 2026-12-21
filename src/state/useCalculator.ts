@@ -1,24 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { findApp } from '../data/apps'
 import { defaultStorageClass, findStorageClass } from '../data/storageClasses'
 import { findInstance } from '../data/instances'
 import { DEFAULT_INPUT } from '../engine/constants'
 import { calculate } from '../engine/calculate'
 import type { CalculatorInput, CostPeriod, Platform } from '../engine/types'
-import { stateFromLocation, writeHash } from '../utils/share'
 
-export function useCalculator() {
-  const [input, setInput] = useState<CalculatorInput>(
-    () => stateFromLocation() ?? { ...DEFAULT_INPUT },
-  )
+export function useCalculator(initial?: CalculatorInput) {
+  const [input, setInput] = useState<CalculatorInput>(initial ?? { ...DEFAULT_INPUT })
   const [costPeriod, setCostPeriod] = useState<CostPeriod>('day')
   const [copied, setCopied] = useState(false)
 
   const result = useMemo(() => calculate(input), [input])
-
-  useEffect(() => {
-    writeHash(input)
-  }, [input])
 
   const update = useCallback((patch: Partial<CalculatorInput>) => {
     setInput((prev) => ({ ...prev, ...patch }))
