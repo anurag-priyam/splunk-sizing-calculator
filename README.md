@@ -2,6 +2,8 @@
 
 Independent planning calculator for Splunk Enterprise infrastructure: search heads, indexer clusters, SmartStore volumes, and a rough cloud cost. Not an official Splunk product.
 
+**Live site:** https://anurag-priyam.github.io/splunk-sizing-calculator/
+
 ## Run
 
 ```bash
